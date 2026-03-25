@@ -11,8 +11,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.watchmovie.data.AppDatabase
 import com.example.watchmovie.data.MovieEntity
 import com.example.watchmovie.databinding.ActivityMainBinding
+import com.example.watchmovie.ui.main.MovieAdapter
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import com.example.watchmovie.ui.add.AddActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,9 +31,8 @@ class MainActivity : AppCompatActivity() {
         loadMovies()
 
         binding.fabAdd.setOnClickListener {
-            // Временная заглушка - AddActivity создадим в следующем коммите
-            // val intent = Intent(this, AddActivity::class.java)
-            // startActivity(intent)
+            val intent = Intent(this, com.example.watchmovie.ui.add.AddActivity::class.java)
+            startActivity(intent)
         }
     }
 
